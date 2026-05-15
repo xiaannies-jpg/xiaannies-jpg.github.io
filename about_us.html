@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SYNCKUPADO</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=UnifrakturMaguntia&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            color: #ffffff;
+            font-family: 'Noto Serif', serif;
+            background:
+                linear-gradient(rgba(0, 13, 35, 0.82), rgba(0, 0, 0, 0.9)),
+                url('images/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top, rgba(255, 204, 0, 0.12), transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+        header {
+            width: 100%;
+            background: rgba(0, 31, 63, 0.94);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 8px 4%;
+            margin: 0;
+            gap: 18px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ffcc00;
+            background: #ffffff;
+        }
+
+        .inst-name {
+            font-weight: bold;
+            margin: 0;
+            font-size: 1.22rem;
+            font-family: 'UnifrakturMaguntia', serif;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .tagline {
+            margin: 4px 0 0;
+            font-size: 0.68rem;
+            color: #f3f3f3;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 8px 13px;
+            border-radius: 30px;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #001f3f;
+            background: #ffcc00;
+        }
+
+        /* MAIN CONTENT */
+        .content-wrapper {
+            padding: 120px 5% 60px;
+            max-width: 1150px;
+            margin: 0 auto;
+            min-height: 80vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #ffcc00;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-size: clamp(2.3rem, 6vw, 4.6rem);
+            color: #ffffff;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 4px 4px 0 #a52a2a;
+        }
+
+        .page-subtitle {
+            max-width: 720px;
+            margin: 20px auto 0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #f1f1f1;
+        }
+
+        .highlight {
+            color: #ffcc00;
+            font-weight: 700;
+        }
+
+        .about-section {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 34px;
+            margin-bottom: 28px;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+        }
+
+        .about-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(#ffcc00, #a52a2a);
+        }
+
+        .about-section h2 {
+            font-size: 1.9rem;
+            color: #ffcc00;
+            margin: 0 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-section p {
+            font-size: 1.03rem;
+            line-height: 1.85;
+            color: #f7f7f7;
+            margin: 14px 0;
+        }
+
+        .intro-card {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .side-card {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            text-align: left;
+        }
+
+        .side-card i {
+            font-size: 2.3rem;
+            color: #ffcc00;
+            margin-bottom: 14px;
+        }
+
+        .side-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+
+        .side-card p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin: 35px 0;
+        }
+
+        .mission-box {
+            background: linear-gradient(160deg, rgba(0, 43, 92, 0.72), rgba(165, 42, 42, 0.38));
+            border: 1px solid rgba(255, 204, 0, 0.35);
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .mission-box:hover {
+            transform: translateY(-6px);
+            border-color: #ffcc00;
+        }
+
+        .mission-box .icon-circle {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #ffcc00;
+            color: #001f3f;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+
+        .mission-box h3 {
+            font-size: 1.7rem;
+            color: #ffcc00;
+            text-transform: uppercase;
+            margin: 0 0 14px;
+        }
+
+        .mission-box p {
+            font-size: 1rem;
+            line-height: 1.75;
+            margin: 0;
+            color: #f8f8f8;
+        }
+
+        .mission-list {
+            padding-left: 18px;
+            margin: 0;
+        }
+
+        .mission-list li {
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        .main-footer {
+            background: linear-gradient(to bottom, #001f3f, #000000);
+            color: #ffffff;
+            padding: 22px 0 12px;
+            border-top: 3px solid #ffcc00;
+        }
+
+        .footer-container {
+            width: 100%;
+            margin: 0;
+            padding: 0 4%;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-logo {
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.8rem;
+            color: #ffcc00;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.5;
+            margin: 6px 0 0;
+        }
+
+        .footer-socials h4 {
+            color: #ffcc00;
+            margin: 0 0 10px;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .social-links li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-links i {
+            color: #ffcc00;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffcc00;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 10px;
+            font-size: 0.82rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom span {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .intro-card,
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .content-wrapper {
+                padding-top: 170px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                width: 44px;
+                height: 44px;
+            }
+
+            .inst-name {
+                font-size: 1.05rem;
+            }
+
+            .tagline {
+                font-size: 0.65rem;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+                padding: 8px 10px;
+            }
+
+            .content-wrapper {
+                padding: 165px 20px 50px;
+            }
+
+            .about-section,
+            .mission-box {
+                padding: 24px;
+            }
+
+            .page-title {
+                text-shadow: 3px 3px 0 #a52a2a;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo-section">
+                <img src="images/lccm seal.jpg" alt="LCCM Seal" class="logo">
+                <div class="logo-text">
+                    <p class="inst-name">La Consolacion College Manila</p>
+                    <p class="tagline">A Tradition of Quality Augustinian Education</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about_us.html" class="active">About Us</a></li>
+                <li><a href="performances.html">Performances</a></li>
+                <li><a href="events.html">Events</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-wrapper">
+        <section class="page-header">
+            <span class="eyebrow">LCCM Official Dance Troupe</span>
+            <h1 class="page-title">About SYNCKUPADO</h1>
+            <p class="page-subtitle">
+                A family of student performers united by rhythm, passion, discipline, and the joy of expressing stories through dance.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <div>
+                <h2>Who We Are</h2>
+                <p>
+                    <strong class="highlight">SYNCKUPADO</strong> has built a strong presence within LCCM through meaningful performances, school events, and community presentations. Through the years, the troupe has continued to grow as a group that values talent, commitment, and artistic excellence.
+                </p>
+                <p>
+                    We dance with purpose, guided by Augustinian values of excellence, community, and faith. Whether on campus or in the Manila community, SYNCKUPADO brings energy, precision, and heart to every performance.
+                </p>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>The Synckupado Legacy</h2>
+            <p>
+                SYNCKUPADO has built a strong presence within LCCM through meaningful performances, school events, and community presentations. Through the years, the troupe has continued to grow as a group that values talent, commitment, and artistic excellence.
+            </p>
+            <p>
+                We dance with purpose, guided by Augustinian values of excellence, community, and faith. Whether on campus or in the Manila community, SYNCKUPADO brings energy, precision, and heart to every performance.
+            </p>
+        </section>
+
+        <div class="mission-vision">
+            <div class="mission-box">
+                <div class="icon-circle"><i class="fas fa-bullseye"></i></div>
+                <h3>Our Mission</h3>
+                <ul class="mission-list">
+                    <li>To create a welcoming space where students can express themselves through dance.</li>
+                    <li>To help members grow physically, artistically, and personally through training and performances.</li>
+                    <li>To develop discipline, creativity, teamwork, and confidence among student performers.</li>
+                    <li>To promote health, culture, and awareness through dance as an art form and advocacy.</li>
+                </ul>
+            </div>
+
+            <div class="mission-box">
+                <div class="icon-circle"><i class="fas fa-eye"></i></div>
+                <h3>Our Vision</h3>
+                <p>
+                    The LCCM Dance Troupe envisions itself as a dynamic and empowering group within La Consolacion College Manila. It aims to celebrate cultural identity, artistic excellence, and holistic student development through dance.
+                </p>
+            </div>
+        </div>
+
+        <section class="about-section">
+            <h2>Why We Dance</h2>
+            <p>
+                Dance is our language. It allows us to express emotions, stories, and messages that words cannot fully explain. At SYNCKUPADO, we believe that dance can inspire, connect, and transform people.
+            </p>
+            <p>
+                We dance not only for applause, but also for the joy of performing, the strength of teamwork, and the impact we share with the LCCM community. Every rehearsal and performance is a chance to grow as artists and as one family.
+            </p>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="footer-logo">SYNCKUPADO</h2>
+                    <p>La Consolacion College Manila<br>Official Dance Troupe</p>
+                </div>
+
+                <div class="footer-socials">
+                    <h4>Connect With Us</h4>
+                    <ul class="social-links">
+                        <li><i class="fas fa-envelope"></i> lccmsynckupadodt@gmail.com</li>
+                        <li><i class="fab fa-facebook"></i> <a href="https://www.facebook.com/LCCMDanceTroupe" target="_blank">LCCM Dance Troupe</a></li>
+                        <li><i class="fab fa-tiktok"></i> <a href="https://www.tiktok.com/@lccmsynckupado" target="_blank">@lccmsynckupado</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 <span>SYNCKUPADO</span> | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

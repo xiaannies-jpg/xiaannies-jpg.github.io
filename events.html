@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - SYNCKUPADO</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=UnifrakturMaguntia&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            color: #ffffff;
+            font-family: 'Noto Serif', serif;
+            background:
+                linear-gradient(rgba(0, 13, 35, 0.82), rgba(0, 0, 0, 0.92)),
+                url('poster.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top, rgba(255, 204, 0, 0.12), transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+        header {
+            width: 100%;
+            background: rgba(0, 31, 63, 0.94);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 8px 4%;
+            margin: 0;
+            gap: 18px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ffcc00;
+            background: #ffffff;
+        }
+
+        .inst-name {
+            font-weight: bold;
+            margin: 0;
+            font-size: 1.22rem;
+            font-family: 'UnifrakturMaguntia', serif;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .tagline {
+            margin: 4px 0 0;
+            font-size: 0.68rem;
+            color: #f3f3f3;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 8px 13px;
+            border-radius: 30px;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #001f3f;
+            background: #ffcc00;
+        }
+
+        /* MAIN CONTENT */
+        .content-wrapper {
+            padding: 120px 5% 60px;
+            max-width: 1150px;
+            margin: 0 auto;
+            min-height: 80vh;
+        }
+
+        .events-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #ffcc00;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .street-dance-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: clamp(2.7rem, 7vw, 5rem);
+            color: #ffffff;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 4px 4px 0 #a52a2a;
+        }
+
+        .rockstar-subtitle {
+            font-family: 'Metal Mania', cursive;
+            font-size: 2rem;
+            color: #ffcc00;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin: 12px 0 0;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .event-description {
+            max-width: 720px;
+            margin: 20px auto 0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #f5f5f5;
+        }
+
+        .event-section {
+            margin-top: 50px;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+        }
+
+        .main-video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .featured-video-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 22px;
+            padding: 22px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .featured-video-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffcc00;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            font-family: 'Metal Mania', cursive;
+            color: #ffffff;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            border-radius: 30px;
+        }
+
+        .main-badge {
+            background: #a52a2a;
+        }
+
+        .alumni-badge {
+            background: #333333;
+        }
+
+        .video-border-winners {
+            background: #111111;
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: 8px 8px 0 #a52a2a;
+            margin-bottom: 24px;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .winner-info h3 {
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.9rem;
+            margin: 0;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .dept {
+            color: #ffcc00;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin: 8px 0 0;
+            letter-spacing: 1px;
+        }
+
+        .gallery-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: 2.5rem;
+            color: #ffcc00;
+            margin: 0 0 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 6px solid #a52a2a;
+            padding-left: 16px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .musical-grid {
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            padding: 12px;
+            border-radius: 18px;
+            transition: 0.3s ease;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffcc00;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-photo-border {
+            background: #111111;
+            padding: 8px;
+            border-radius: 14px;
+            box-shadow: 6px 6px 0 #a52a2a;
+            margin-bottom: 16px;
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .musical-img {
+            height: 350px !important;
+        }
+
+        .course-label {
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.45rem;
+            color: #ffffff;
+            margin: 10px 0 2px;
+            letter-spacing: 1px;
+        }
+
+        /* FOOTER */
+        .main-footer {
+            background: linear-gradient(to bottom, #001f3f, #000000);
+            color: #ffffff;
+            padding: 22px 0 12px;
+            border-top: 3px solid #ffcc00;
+        }
+
+        .footer-container {
+            width: 100%;
+            margin: 0;
+            padding: 0 4%;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-logo {
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.8rem;
+            color: #ffcc00;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.5;
+            margin: 6px 0 0;
+        }
+
+        .footer-socials h4 {
+            color: #ffcc00;
+            margin: 0 0 10px;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .social-links li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-links i {
+            color: #ffcc00;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffcc00;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 10px;
+            font-size: 0.82rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom span {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .content-wrapper {
+                padding-top: 170px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                width: 44px;
+                height: 44px;
+            }
+
+            .inst-name {
+                font-size: 1.05rem;
+            }
+
+            .tagline {
+                font-size: 0.65rem;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+                padding: 8px 10px;
+            }
+
+            .content-wrapper {
+                padding: 165px 20px 50px;
+            }
+
+            .section-card,
+            .featured-video-card {
+                padding: 20px;
+            }
+
+            .gallery-title {
+                font-size: 2rem;
+            }
+
+            .course-card img {
+                height: 210px;
+            }
+
+            .musical-img {
+                height: 260px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo-section">
+                <img src="images/lccm seal.jpg" alt="LCCM Seal" class="logo">
+                <div class="logo-text">
+                    <p class="inst-name">La Consolacion College Manila</p>
+                    <p class="tagline">A Tradition of Quality Augustinian Education</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about_us.html">About Us</a></li>
+                <li><a href="performances.html">Performances</a></li>
+                <li><a href="events.html" class="active">Events</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-wrapper">
+        <section class="events-header">
+            <span class="eyebrow">SYNCKUPADO Events</span>
+            <h1 class="street-dance-title">College Week 2026</h1>
+            <p class="rockstar-subtitle">Campusverse</p>
+            <p class="event-description">
+                A celebration of talent, school spirit, and creativity featuring Synckupado, alumni performers, course representatives, and special musical collaborations.
+            </p>
+        </section>
+
+        <section class="event-section">
+            <h2 class="gallery-title">Featured Performances</h2>
+            <div class="section-card">
+                <div class="main-video-container">
+                    <div class="featured-video-card">
+                        <div class="rank-badge main-badge">Main Intermission</div>
+                        <div class="video-border-winners">
+                            <video controls>
+                                <source src="videos/INTERMISSION COLLEGE WEEK.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="winner-info">
+                            <h3>Synckupado Intermission</h3>
+                            <p class="dept">Official Dance Troupe of LCCM</p>
+                        </div>
+                    </div>
+
+                    <div class="featured-video-card">
+                        <div class="rank-badge alumni-badge">Alumni Special</div>
+                        <div class="video-border-winners">
+                            <video controls>
+                                <source src="videos/COLLEGE WEEK SYNCKUPADO ALUMNI.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="winner-info">
+                            <h3>Synckupado Alumni Performance</h3>
+                            <p class="dept">College Week 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="event-section">
+            <h2 class="gallery-title">Course Performers</h2>
+            <div class="section-card">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/JPIA CW.jpg" alt="JPIA">
+                        </div>
+                        <p class="course-label">JPIA</p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/AIHMS cw.jpg" alt="AIHMS">
+                        </div>
+                        <p class="course-label">AIHMS</p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/ARTE.COM-FCA, LITS & YEG CW.jpg" alt="ARTE.COM">
+                        </div>
+                        <p class="course-label">ARTE.COM</p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/PSYCHSOC CW.jpg" alt="PSYCHSOC">
+                        </div>
+                        <p class="course-label">PSYCHSOC</p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/SNA CW.jpg" alt="SNA">
+                        </div>
+                        <p class="course-label">SNA</p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/TMS CW.jpg" alt="TMS">
+                        </div>
+                        <p class="course-label">TMS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="event-section">
+            <h2 class="gallery-title">Musical Performance</h2>
+            <div class="section-card">
+                <div class="course-grid musical-grid">
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/LCCM Chorale x Synckupado.JPG" alt="LCCM Chorale x Synckupado Performance" class="musical-img">
+                        </div>
+                        <p class="course-label">LCCM Chorale x Synckupado</p>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/LCCM Chorale x Synckupado 1.JPG" alt="LCCM Chorale x Synckupado Performance 1" class="musical-img">
+                        </div>
+                        <p class="course-label">Encore Performance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="footer-logo">SYNCKUPADO</h2>
+                    <p>La Consolacion College Manila<br>Official Dance Troupe</p>
+                </div>
+
+                <div class="footer-socials">
+                    <h4>Connect With Us</h4>
+                    <ul class="social-links">
+                        <li><i class="fas fa-envelope"></i> lccmsynckupadodt@gmail.com</li>
+                        <li><i class="fab fa-facebook"></i> <a href="https://www.facebook.com/LCCMDanceTroupe" target="_blank">LCCM Dance Troupe</a></li>
+                        <li><i class="fab fa-tiktok"></i> <a href="https://www.tiktok.com/@lccmsynckupado" target="_blank">@lccmsynckupado</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 <span>SYNCKUPADO</span> | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

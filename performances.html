@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performances - SYNCKUPADO</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=UnifrakturMaguntia&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            color: #ffffff;
+            font-family: 'Noto Serif', serif;
+            background:
+                linear-gradient(rgba(0, 13, 35, 0.82), rgba(0, 0, 0, 0.92)),
+                url('images/bg_per.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top, rgba(255, 204, 0, 0.12), transparent 35%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+        header {
+            width: 100%;
+            background: rgba(0, 31, 63, 0.94);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 8px 4%;
+            margin: 0;
+            gap: 18px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ffcc00;
+            background: #ffffff;
+        }
+
+        .inst-name {
+            font-weight: bold;
+            margin: 0;
+            font-size: 1.22rem;
+            font-family: 'UnifrakturMaguntia', serif;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .tagline {
+            margin: 4px 0 0;
+            font-size: 0.68rem;
+            color: #f3f3f3;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 8px 13px;
+            border-radius: 30px;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #001f3f;
+            background: #ffcc00;
+        }
+
+        /* MAIN CONTENT */
+        .content-wrapper {
+            padding: 120px 5% 60px;
+            max-width: 1150px;
+            margin: 0 auto;
+            min-height: 80vh;
+        }
+
+        .events-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #ffcc00;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .street-dance-title {
+            font-family: 'Noto Serif', serif;
+            font-size: clamp(2.5rem, 6vw, 4.6rem);
+            color: #ffffff;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 4px 4px 0 #a52a2a;
+        }
+
+        .college-week-subtitle {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #f5f5f5;
+            margin: 18px auto 0;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .performance-section {
+            margin-top: 50px;
+        }
+
+        .gallery-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: 2.5rem;
+            color: #ffcc00;
+            margin: 0 0 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 6px solid #a52a2a;
+            padding-left: 16px;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            padding: 12px;
+            border-radius: 18px;
+            transition: 0.3s ease;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffcc00;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-photo-border {
+            background: #111111;
+            padding: 8px;
+            border-radius: 14px;
+            box-shadow: 6px 6px 0 #a52a2a;
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .performance-text {
+            margin: 22px 0 0;
+            font-size: 1rem;
+            color: #f7f7f7;
+            line-height: 1.8;
+            max-width: 950px;
+        }
+
+        .main-video-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .video-spacing {
+            margin-top: 35px;
+        }
+
+        .featured-video-card {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 22px;
+            padding: 22px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .featured-video-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffcc00;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            font-family: 'Metal Mania', cursive;
+            background: #a52a2a;
+            color: #ffffff;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            border-radius: 30px;
+        }
+
+        .video-border-winners {
+            background: #111111;
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: 8px 8px 0 #a52a2a;
+            margin-bottom: 24px;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .winner-info {
+            text-align: center;
+        }
+
+        .winner-info h3 {
+            font-family: 'Metal Mania', cursive;
+            font-size: 2rem;
+            margin: 0;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        /* FOOTER */
+        .main-footer {
+            background: linear-gradient(to bottom, #001f3f, #000000);
+            color: #ffffff;
+            padding: 22px 0 12px;
+            border-top: 3px solid #ffcc00;
+        }
+
+        .footer-container {
+            width: 100%;
+            margin: 0;
+            padding: 0 4%;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-logo {
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.8rem;
+            color: #ffcc00;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.5;
+            margin: 6px 0 0;
+        }
+
+        .footer-socials h4 {
+            color: #ffcc00;
+            margin: 0 0 10px;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .social-links li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-links i {
+            color: #ffcc00;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffcc00;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 10px;
+            font-size: 0.82rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom span {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .content-wrapper {
+                padding-top: 170px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                width: 44px;
+                height: 44px;
+            }
+
+            .inst-name {
+                font-size: 1.05rem;
+            }
+
+            .tagline {
+                font-size: 0.65rem;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+                padding: 8px 10px;
+            }
+
+            .content-wrapper {
+                padding: 165px 20px 50px;
+            }
+
+            .section-card,
+            .featured-video-card {
+                padding: 20px;
+            }
+
+            .gallery-title {
+                font-size: 2rem;
+            }
+
+            .course-card img {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo-section">
+                <img src="images/lccm seal.jpg" alt="LCCM Seal" class="logo">
+                <div class="logo-text">
+                    <p class="inst-name">La Consolacion College Manila</p>
+                    <p class="tagline">A Tradition of Quality Augustinian Education</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about_us.html">About Us</a></li>
+                <li><a href="performances.html" class="active">Performances</a></li>
+                <li><a href="events.html">Events</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-wrapper">
+        <section class="events-header">
+            <span class="eyebrow">Special Appearances</span>
+            <h1 class="street-dance-title">SYNCKUPADO Performances</h1>
+            <p class="college-week-subtitle">
+                A collection of meaningful performances, stage moments, and milestones that celebrate the passion and unity of the LCCM Dance Troupe.
+            </p>
+        </section>
+
+        <section class="performance-section">
+            <h2 class="gallery-title">Blue Royals Victory Party</h2>
+            <div class="section-card">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/Blue Royals Victory Party1.jpg" alt="Blue Royals Victory Party 1">
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/Blue Royals Victory Party2.jpg" alt="Blue Royals Victory Party 2">
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/Blue Royals Victory Party3.jpg" alt="Blue Royals Victory Party 3">
+                        </div>
+                    </div>
+                </div>
+
+                <p class="performance-text">
+                    Victory feels even more powerful when the stage is alive with energy. Synckupado is proud to bring rhythm, passion, and celebration to the Blue Royals Victory Party.
+                </p>
+            </div>
+        </section>
+
+        <section class="performance-section">
+            <h2 class="gallery-title">ASAM</h2>
+            <div class="section-card">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/asas1.jpg" alt="ASAM 1">
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/asas2.jpg" alt="ASAM 2">
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/asas3.jpg" alt="ASAM 3">
+                        </div>
+                    </div>
+                </div>
+
+                <p class="performance-text">
+                    From rhythm to pride, Synckupado brought the LCCM spirit to life at ASAM 2025. Performing alongside different LCCM campuses, the group proudly showcased talent, unity, and passion on stage.
+                </p>
+            </div>
+        </section>
+
+        <section class="performance-section">
+            <h2 class="gallery-title">TV Appearance</h2>
+            <div class="section-card">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/Rise and Shine Pilipinas TV.jpg" alt="Rise and Shine Pilipinas TV">
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/Rise and Shine Pilipinas TV 1.jpg" alt="Rise and Shine Pilipinas TV 1">
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/Rise and Shine Pilipinas TV 2.jpg" alt="Rise and Shine Pilipinas TV 2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-video-container video-spacing">
+                    <div class="featured-video-card">
+                        <div class="rank-badge">Guest Performance</div>
+                        <div class="video-border-winners">
+                            <video controls>
+                                <source src="videos/rise and shine pilipinas tv dec 2025.mp4" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="winner-info">
+                            <h3>Rise and Shine Pilipinas TV</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="performance-text">
+                    Synckupado's guest appearance on PTV4's Rise and Shine Pilipinas marked a meaningful milestone for the group. Being invited to a national television program gave the team the opportunity to share their story, passion, and artistry with a wider audience across the country.
+                </p>
+
+                <p class="performance-text">
+                    The group extends its heartfelt gratitude to PTV4 and the Rise and Shine Pilipinas team for the warm welcome and for providing a platform to represent their love for dance.
+                </p>
+            </div>
+        </section>
+
+        <section class="performance-section">
+            <h2 class="gallery-title">Paskuhan sa Maynila</h2>
+            <div class="section-card">
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/PASKUHAN_EVENT.jpg" alt="Paskuhan sa Maynila 1">
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/PASKUHAN_EVENT 1.jpg" alt="Paskuhan sa Maynila 2">
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-photo-border">
+                            <img src="images/PASKUHAN_EVENT 2.jpg" alt="Paskuhan sa Maynila 3">
+                        </div>
+                    </div>
+                </div>
+
+                <p class="performance-text">
+                    LCCM Dance Troupe, Synckupado marked a memorable milestone with its first-ever performance at the Paskuhan sa Maynila Christmas Tree Lighting Ceremony. The event gave the group the opportunity to perform for the Manileños, together with the Mayor and City Hall officials.
+                </p>
+
+                <p class="performance-text">
+                    Synckupado extends its sincere gratitude to the Department of Tourism, Culture and Arts of Manila for the invitation and for giving the group a meaningful platform to showcase its passion, talent, and love for dance.
+                </p>
+            </div>
+        </section>
+
+        <section class="performance-section">
+            <h2 class="gallery-title">ISAA Season 17</h2>
+            <div class="section-card">
+                <div class="main-video-container">
+                    <div class="featured-video-card">
+                        <div class="rank-badge">Halftime Show</div>
+                        <div class="video-border-winners">
+                            <video controls>
+                                <source src="videos/ISAA SEASON 17 HALFTIME SHOW PERFORMANCE.mp4" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="winner-info">
+                            <h3>Halftime Show Guesting</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="performance-text">
+                    Synckupado brought rhythm, energy, and school pride to the stage during a memorable school break performance. With powerful moves and lively presence, the group kept the crowd engaged and filled the event with excitement.
+                </p>
+
+                <p class="performance-text">
+                    Their performance showcased not only their talent and passion for dance, but also their ability to bring students together through music, energy, and school spirit.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="footer-logo">SYNCKUPADO</h2>
+                    <p>La Consolacion College Manila<br>Official Dance Troupe</p>
+                </div>
+
+                <div class="footer-socials">
+                    <h4>Connect With Us</h4>
+                    <ul class="social-links">
+                        <li><i class="fas fa-envelope"></i> lccmsynckupadodt@gmail.com</li>
+                        <li><i class="fab fa-facebook"></i> <a href="https://www.facebook.com/LCCMDanceTroupe" target="_blank">LCCM Dance Troupe</a></li>
+                        <li><i class="fab fa-tiktok"></i> <a href="https://www.tiktok.com/@lccmsynckupado" target="_blank">@lccmsynckupado</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 <span>SYNCKUPADO</span> | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

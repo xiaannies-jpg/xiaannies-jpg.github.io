@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNCKUPADO - LCCM</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=UnifrakturMaguntia&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            color: #ffffff;
+            font-family: 'Noto Serif', serif;
+            background: #000814;
+        }
+
+        /* NAVBAR */
+        header {
+            width: 100%;
+            background: rgba(0, 31, 63, 0.94);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.35);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 8px 4%;
+            margin: 0;
+            gap: 18px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ffcc00;
+            background: #ffffff;
+        }
+
+        .inst-name {
+            font-weight: bold;
+            margin: 0;
+            font-size: 1.22rem;
+            font-family: 'UnifrakturMaguntia', serif;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .tagline {
+            margin: 4px 0 0;
+            font-size: 0.68rem;
+            color: #f3f3f3;
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 6px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 8px 13px;
+            border-radius: 30px;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #001f3f;
+            background: #ffcc00;
+        }
+
+        /* HERO SECTION */
+      /* HERO SECTION - LIKE 2ND PICTURE */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 120px 4% 80px;
+    overflow: hidden;
+    background: #000;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 78%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 0.95) 28%,
+            rgba(0, 0, 0, 0.55) 55%,
+            rgba(0, 0, 0, 0.2) 100%
+        );
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+    animation: fadeUp 1s ease both;
+    margin-top: -40px;
+}
+
+.main-title {
+    font-family: 'Metal Mania', cursive;
+    font-size: clamp(3rem, 8vw, 6.4rem);
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: 4px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    font-weight: normal;
+    text-shadow: 5px 5px 0 #a52a2a;
+}
+
+.beat-text {
+    font-family: 'Noto Serif', serif;
+    font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+    color: #ffcc00;
+    margin: 10px 0 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 120px;
+}
+
+.how-to-join {
+    display: inline-block;
+    background: #ffcc00;
+    color: #001f3f;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-family: 'Noto Serif', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(255, 204, 0, 0.25);
+}
+
+.description-box {
+    max-width: 720px;
+    margin: 0;
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.description-box p {
+    margin: 0;
+    line-height: 1.25;
+    font-family: 'Noto Serif', serif;
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.highlight {
+    color: #ffcc00;
+    font-weight: 700;
+}
+
+
+
+        /* CONTENT WRAPPER */
+        .content-wrapper {
+            background:
+                linear-gradient(rgba(0, 13, 35, 0.92), rgba(0, 0, 0, 0.96)),
+                url('images/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 40px 4% 35px;
+        }
+
+        .section-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            color: #ffcc00;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 30px;
+            color: #ffffff;
+            text-shadow: 3px 3px 0 #a52a2a, 0 0 18px rgba(255, 204, 0, 0.25);
+        }
+
+        /* TEAM SECTION */
+        .faces-section {
+            max-width: 1150px;
+            margin: 0 auto 45px;
+        }
+
+        .team-container {
+            display: grid;
+            grid-template-columns: 260px 1px 1fr;
+            gap: 28px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            padding: 24px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+        }
+
+        .vertical-divider {
+            width: 1px;
+            height: 260px;
+            background: rgba(255, 204, 0, 0.45);
+        }
+
+        .moderator-single .member-card {
+            width: 190px;
+            height: 250px;
+            margin: 0 auto;
+        }
+
+        .members-slider-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .members-scroll {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 10px 4px;
+        }
+
+        .members-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .member-card {
+            flex: 0 0 190px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 20px;
+            padding: 10px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffcc00;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .member-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .arrow {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: #ffcc00;
+            color: #001f3f;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .arrow:hover {
+            transform: scale(1.1);
+            background: #ffffff;
+        }
+
+        /* WINNERS SECTION */
+        .winners-podium {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .winners-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .street-dance-title {
+            font-family: 'Metal Mania', cursive;
+            font-size: clamp(2.6rem, 6vw, 4.8rem);
+            color: #ffffff;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 4px 4px 0 #a52a2a;
+        }
+
+        .college-week-subtitle {
+            display: inline-block;
+            font-size: 1.25rem;
+            color: #ffcc00;
+            margin: 10px 0 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .podium-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .winner-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 24px;
+            padding: 22px;
+            backdrop-filter: blur(14px);
+            transition: 0.3s ease;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+        }
+
+        .winner-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffcc00;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: 'Metal Mania', cursive;
+            color: #ffffff;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .gold .rank-badge {
+            background: #a52a2a;
+        }
+
+        .silver .rank-badge {
+            background: #444444;
+        }
+
+        .bronze .rank-badge {
+            background: #7a3f1d;
+        }
+
+        .video-border-winners {
+            background: #111111;
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: 8px 8px 0 #a52a2a;
+            margin-bottom: 24px;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .winner-info h3 {
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.7rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin: 0 0 8px;
+            line-height: 1.2;
+        }
+
+        .winner-info .main-title {
+            font-size: 2rem;
+            letter-spacing: 1px;
+            text-shadow: none;
+        }
+
+        .dept {
+            color: #ffcc00;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin: 0 0 12px;
+        }
+
+        .description {
+            color: #f3f3f3;
+            line-height: 1.7;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            padding: 40px 5%;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            max-width: 900px;
+            margin: 70px auto;
+            background: linear-gradient(145deg, rgba(0, 31, 63, 0.98), rgba(0, 0, 0, 0.98));
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            border-radius: 24px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            color: #ffcc00;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #ffffff;
+        }
+
+        .modal-header-title {
+            font-family: 'Metal Mania', cursive;
+            color: #ffcc00;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            margin: 0 0 25px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .audition-img {
+            width: 100%;
+            border-radius: 18px;
+            border: 2px solid rgba(255, 204, 0, 0.45);
+        }
+
+        .modal-text ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .modal-text li {
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        .main-footer {
+            background: linear-gradient(to bottom, #001f3f, #000000);
+            color: #ffffff;
+            padding: 22px 0 12px;
+            border-top: 3px solid #ffcc00;
+        }
+
+        .footer-container {
+            width: 100%;
+            margin: 0;
+            padding: 0 4%;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-logo {
+            font-family: 'Metal Mania', cursive;
+            font-size: 1.8rem;
+            color: #ffcc00;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.5;
+            margin: 6px 0 0;
+        }
+
+        .footer-socials h4 {
+            color: #ffcc00;
+            margin: 0 0 15px;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .social-links li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-links i {
+            color: #ffcc00;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ffcc00;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 10px;
+            font-size: 0.82rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom span {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        @media (max-width: 1000px) {
+            .podium-container {
+                grid-template-columns: 1fr;
+            }
+
+            .team-container {
+                grid-template-columns: 1fr;
+            }
+
+            .vertical-divider {
+                display: none;
+            }
+
+            .moderator-single .member-card {
+                max-width: 260px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                width: 48px;
+                height: 48px;
+            }
+
+            .inst-name {
+                font-size: 1.05rem;
+            }
+
+            .tagline {
+                font-size: 0.68rem;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+                padding: 8px 10px;
+            }
+
+            .hero-section {
+                padding-top: 175px;
+            }
+
+            .description-box,
+            .team-container,
+            .winner-card,
+            .modal-content {
+                padding: 22px;
+            }
+
+            .member-card {
+                flex-basis: 165px;
+                height: 220px;
+            }
+
+            .arrow {
+                width: 36px;
+                height: 36px;
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo-section">
+                <img src="images/lccm seal.jpg" alt="LCCM Seal" class="logo">
+                <div class="logo-text">
+                    <p class="inst-name">La Consolacion College Manila</p>
+                    <p class="tagline">A Tradition of Quality Catholic Augustinian Education</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about_us.html">About Us</a></li>
+                <li><a href="performances.html">Performances</a></li>
+                <li><a href="events.html">Events</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <img src="images/frontpic.png" alt="Synckupado Background" class="bg-image">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1 class="main-title">SYNCKUPADO</h1>
+            <p class="beat-text">We place the beat for Jesus</p>
+
+            <div class="hero-buttons">
+                <a href="#" class="how-to-join">How to Join?</a>
+            </div>
+
+            <div class="description-box">
+                <p>
+                    <strong class="highlight">SYNCKUPADO</strong> is the official dance group of La Consolacion College Manila. We express passion through movement and unity through dance.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <div class="content-wrapper">
+        <section class="faces-section">
+            <h2 class="section-title">The Faces Behind the Movement</h2>
+
+            <div class="team-container">
+                <div class="moderator-single">
+                    <div class="member-card">
+                        <img src="images/moderator.jpg" alt="Moderator">
+                    </div>
+                </div>
+
+                <div class="vertical-divider"></div>
+
+                <div class="members-slider-wrapper">
+                    <button class="arrow left-arrow" aria-label="Scroll left">&#8249;</button>
+
+                    <div class="members-scroll">
+                        <div class="member-card"><img src="images/president.jpg" alt="President"></div>
+                        <div class="member-card"><img src="images/vp.jpg" alt="Vice President"></div>
+                        <div class="member-card"><img src="images/secretary.jpg" alt="Secretary"></div>
+                        <div class="member-card"><img src="images/treasurer.jpg" alt="Treasurer"></div>
+                        <div class="member-card"><img src="images/pro.jpg" alt="Public Relations Officer"></div>
+                        <div class="member-card"><img src="images/MEMBER1.jpg" alt="Member 1"></div>
+                        <div class="member-card"><img src="images/MEMBER2.jpg" alt="Member 2"></div>
+                        <div class="member-card"><img src="images/MEMBER3.jpg" alt="Member 3"></div>
+                        <div class="member-card"><img src="images/MEMBER4.jpg" alt="Member 4"></div>
+                        <div class="member-card"><img src="images/MEMBER5.jpg" alt="Member 5"></div>
+                        <div class="member-card"><img src="images/MEMBER6.jpg" alt="Member 6"></div>
+                        <div class="member-card"><img src="images/MEMBER7.jpg" alt="Member 7"></div>
+                        <div class="member-card"><img src="images/MEMBER8.jpg" alt="Member 8"></div>
+                    </div>
+
+                    <button class="arrow right-arrow" aria-label="Scroll right">&#8250;</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="winners-podium">
+            <div class="winners-header">
+                <h2 class="street-dance-title">Street Dance 2026</h2>
+                <p class="college-week-subtitle">Champions</p>
+            </div>
+
+            <div class="podium-container">
+                <div class="winner-card gold">
+                    <div class="rank-badge">Champion</div>
+                    <div class="video-border-winners">
+                        <video controls poster="images/sna-thumbnail.jpg">
+                            <source src="videos/SNA.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="winner-info">
+                        <h3>NINEONEONE</h3>
+                        <p class="dept">Student Nurse Association</p>
+                        <p class="description">Conquered the stage with unmatched power, precision, and presence.</p>
+                    </div>
+                </div>
+
+                <div class="winner-card silver">
+                    <div class="rank-badge">1st Runner-Up</div>
+                    <div class="video-border-winners">
+                        <video controls poster="images/Arte.Comm, LITS, and YEG - thumbnail.jpg">
+                            <source src="videos/ARTE.COM-FCA, LITS & YEG.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="winner-info">
+                        <h3>STREET P.G. +13</h3>
+                        <p class="dept">ARTE.COMM, LITS, and YEG</p>
+                        <p class="description">Delivered a performance filled with artistry, grit, and powerful stage presence.</p>
+                    </div>
+                </div>
+
+                <div class="winner-card bronze">
+                    <div class="rank-badge">2nd Runner-Up</div>
+                    <div class="video-border-winners">
+                        <video controls poster="images/tms - thumbnail.jpg">
+                            <source src="videos/TMS.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="winner-info">
+                        <h3>INDAYOG TURISMO DANCE COMPANY</h3>
+                        <p class="dept">Tourism Management Society</p>
+                        <p class="description">Showed heart, confidence, and rhythm through a performance full of spirit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="joinModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2 class="modal-header-title">Be in Sync with Synckupado!</h2>
+
+                <div class="modal-body">
+                    <img src="images/audition.jpg" alt="Audition Poster" class="audition-img">
+
+                    <div class="modal-text">
+                        <ul>
+                            <li>Exclusively for college students.</li>
+                            <li>Prepare a dance routine that lasts at least one minute.</li>
+                            <li>Wear proper attire. Doll shoes and slippers are not allowed.</li>
+                            <li>Registration begins at 5:00 PM, and the audition starts at 6:00 PM.</li>
+                            <li>You may perform solo, as a pair, or in a group of up to three members.</li>
+                            <li>No registration fee.</li>
+                            <li>Bring your own music using an mp3 file or phone.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">SYNCKUPADO</h3>
+                    <p>Official Dance Group of La Consolacion College Manila</p>
+                </div>
+
+                <div class="footer-socials">
+                    <h4>Follow our Social Media Pages:</h4>
+                    <ul class="social-links">
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:lccmsynckupadodt@gmail.com">lccmsynckupadodt@gmail.com</a>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-facebook"></i>
+                            <a href="https://www.facebook.com/LCCMDanceTroupe" target="_blank">LCCM Dance Troupe</a>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-tiktok"></i>
+                            <a href="https://www.tiktok.com/@lccmsynckupado" target="_blank">@lccmsynckupado</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 <span>SYNCKUPADO</span> | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const scrollContainer = document.querySelector(".members-scroll");
+        const leftArrow = document.querySelector(".left-arrow");
+        const rightArrow = document.querySelector(".right-arrow");
+
+        if (scrollContainer && leftArrow && rightArrow) {
+            rightArrow.addEventListener("click", () => {
+                scrollContainer.scrollBy({ left: 300, behavior: "smooth" });
+            });
+
+            leftArrow.addEventListener("click", () => {
+                scrollContainer.scrollBy({ left: -300, behavior: "smooth" });
+            });
+        }
+
+        const modal = document.getElementById("joinModal");
+        const joinBtn = document.querySelector(".how-to-join");
+        const closeBtn = document.querySelector(".close-btn");
+
+        if (modal && joinBtn && closeBtn) {
+            joinBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                modal.style.display = "block";
+            });
+
+            closeBtn.addEventListener("click", () => {
+                modal.style.display = "none";
+            });
+
+            window.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
